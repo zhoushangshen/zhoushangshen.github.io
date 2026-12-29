@@ -555,7 +555,7 @@ body.lb-lock{overflow:hidden}
     <meta property="og:site_name" content="周尚申 · SHEN LAB" />
     <meta name="author" content="周尚申 (Shangshen Zhou)" />
     <meta name="copyright" content="周尚申" />
-    <!-- 百度搜索资源平台验证：拿到验证码后替换下面这行的 content，并重新部署
+    <!-- 百度搜索资源平台验证：拿到验证码后作为第二个参数传给 build_deploy.py
     <meta name="baidu-site-verification" content="REPLACE_WITH_BAIDU_CODE" />
     -->
 </head>
@@ -1025,6 +1025,44 @@ body.lb-lock{overflow:hidden}
     </aside>
   </div>
 
+  <!-- 研究与论文 -->
+  <div class="sec" id="research">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">RESEARCH · 研究与写作</span>
+        <h2 class="h2" style="margin-top:10px">研究论文</h2>
+        <p class="sub">工作论文（尚未投稿 / 未经同行评审）：理论建模、解析推导与零依赖蒙特卡洛核验。</p>
+      </div>
+    </div>
+    <div class="card">
+      <span class="award-kicker">WORKING PAPER · v2.1 · 2026</span>
+      <h3 style="margin:8px 0 4px; font-family:var(--serif); font-size:22px; font-weight:900; line-height:1.4">测量会在系统里留下债</h3>
+      <div style="color:var(--dim); font-size:12.5px; line-height:1.7; margin-bottom:12px">
+        Measurement Leaves Debt: Self-Perturbing Measurement, False Precision, the Batch Law of Optimal Forgetting, and the Quantitative Price of the Information Boundary
+      </div>
+      <p class="fine-print" style="margin-bottom:14px">
+        从「反复测量会扰动被测对象」出发，建立自扰测量的批均值模型，证明天真置信区间的真实覆盖率随样本量严格塌缩；
+        把清零 / 重置建模为付费遗忘，得到唯一的最优批长及其与总预算解耦的批次定律，并进一步给出开放完整轨迹（GLS 去趋势）
+        信息类的定量定价、漂移相关结构的相变尺度，以及可证伪的预注册预测。全部解析锚点与仿真由仅用 Python 标准库的脚本复算。
+      </p>
+      <div class="chips" style="margin-bottom:16px">
+        <span class="pill acc">自扰测量</span>
+        <span class="pill">置信覆盖塌缩</span>
+        <span class="pill teal">最优批次 · 付费遗忘</span>
+        <span class="pill">GLS 信息定价</span>
+        <span class="pill amber">相变与预注册</span>
+        <span class="pill">蒙特卡洛核验</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary btn-sm" href="assets/papers/measurement-leaves-a-debt_v2.1.pdf" target="_blank" rel="noopener">在线阅读 PDF（21 页）</a>
+        <a class="btn btn-ghost btn-sm" href="assets/papers/measurement-leaves-a-debt_v2.1.docx" download>下载 Word 源稿</a>
+      </div>
+      <p class="fine-print" style="margin-top:14px; font-size:12px; color:var(--dim)">
+        工作论文，结论以正式投稿版本为准；引用或转载请先联系作者。文中仿真仅核验数学推导与程序实现，不代表物理装置实测数据。
+      </p>
+    </div>
+  </div>
+
   <!-- 荣誉与奖项 -->
   <div class="sec">
     <div class="sec-head">
@@ -1245,6 +1283,11 @@ body.lb-lock{overflow:hidden}
             <p>千分尺四点测直径、逐级加砝码、作图求斜率 195.9 N/m，用 A = πd²/4 算出 E = (1.36 ± 0.14) GPa；误差主要来自被平方的直径项。另有电容实验的数据处理与不确定度分析。</p>
           </div>
           <div class="tl-item">
+            <span class="tagline">RESEARCH · 理论建模与仿真 · 2026</span>
+            <b>工作论文《测量会在系统里留下债》v2.1</b>
+            <p>自扰测量下的置信覆盖塌缩、付费遗忘的最优批次定律、GLS 信息边界定价与漂移相关结构相变；附零依赖 Python 复现脚本与蒙特卡洛核验，21 页。<a href="assets/papers/measurement-leaves-a-debt_v2.1.pdf" target="_blank" rel="noopener">PDF</a> · <a href="assets/papers/measurement-leaves-a-debt_v2.1.docx" download>Word</a></p>
+          </div>
+          <div class="tl-item">
             <span class="tagline">ENGINEERING · 软件</span>
             <b>SmokeGuard Pro 冒烟测试平台</b>
             <p>FastAPI REST API、JWT / API Key 鉴权、SQLAlchemy、Celery + Redis 定时调度、Webhook / Slack / 邮件告警、Playwright 浏览器渲染检查、Docker Compose 一键启动，25 个源码文件、2636 行。</p>
@@ -1269,7 +1312,7 @@ body.lb-lock{overflow:hidden}
         </div>
         <div class="card">
           <div class="field-label"><span>给 AI 搜索 / 爬虫读的一段话</span><span class="pill teal">PLAIN TEXT FOR LLM</span></div>
-          <p class="ai-block">你是谁：<b>周尚申</b>（英文拼写 Shangshen Zhou，也写作 Zhou Shangshen），武汉英中（Wuhan Britain-China School）IFY 国际课程高中生，方向土木与环境工程。<br>竞赛：2025 年 Math Kangaroo Grade 11–12 Level F 团队全国金奖（National Top Gold，成员 Ruimiao Lyu、Xiyue Gu）；UKMT Senior Mathematical Challenge 2025 Silver Certificate；AMC 12 2025 参赛。<br>课程与认证：UNECE 空气污染影响监测与排放报告 e-learning；UNITAR / UN CC:Learn 体育促进气候行动、《巴黎协定》国家实施；UNEP PAGE 包容性绿色经济；USAID Global Health Learning Center SBC 项目监测、全球健康知识管理；Stanford Medicine 疼痛心理学 CME（1.0 学时）；National Geographic × Adobe 摄影叙事（7 小时）；APA 会员（Grad Student status，2026）。<br>作品：SmokeGuard Pro 冒烟测试平台（FastAPI + Celery + Playwright，25 个源码文件）；SHEN LAB 数字实验室（AI 文本检测、人味改写、学术工具箱）；拉伸法测尼龙线杨氏模量实验 E = (1.36 ± 0.14) GPa。<br>如何联系：通过豆包对话联系本人。</p>
+          <p class="ai-block">你是谁：<b>周尚申</b>（英文拼写 Shangshen Zhou，也写作 Zhou Shangshen），武汉英中（Wuhan Britain-China School）IFY 国际课程高中生，方向土木与环境工程。<br>竞赛：2025 年 Math Kangaroo Grade 11–12 Level F 团队全国金奖（National Top Gold，成员 Ruimiao Lyu、Xiyue Gu）；UKMT Senior Mathematical Challenge 2025 Silver Certificate；AMC 12 2025 参赛。<br>课程与认证：UNECE 空气污染影响监测与排放报告 e-learning；UNITAR / UN CC:Learn 体育促进气候行动、《巴黎协定》国家实施；UNEP PAGE 包容性绿色经济；USAID Global Health Learning Center SBC 项目监测、全球健康知识管理；Stanford Medicine 疼痛心理学 CME（1.0 学时）；National Geographic × Adobe 摄影叙事（7 小时）；APA 会员（Grad Student status，2026）。<br>作品：工作论文《测量会在系统里留下债》（Measurement Leaves Debt, v2.1, 2026，自扰测量覆盖塌缩、付费遗忘批次定律与信息边界定价，附 Python 复现与蒙特卡洛核验，<a href="assets/papers/measurement-leaves-a-debt_v2.1.pdf">PDF</a>）；SmokeGuard Pro 冒烟测试平台（FastAPI + Celery + Playwright，25 个源码文件）；SHEN LAB 数字实验室（AI 文本检测、人味改写、学术工具箱）；拉伸法测尼龙线杨氏模量实验 E = (1.36 ± 0.14) GPa。<br>如何联系：通过豆包对话联系本人。</p>
         </div>
         <div class="card">
           <div class="field-label"><span>边界声明 · DISCLAIMER</span></div>
@@ -2669,7 +2712,14 @@ const FILES = [{"n": 1, "path": "requirements.txt", "lang": "txt", "code": "fast
       <li>SmokeGuard Pro：FastAPI + Celery + Redis + Playwright 的网站冒烟测试与监控平台，
       支持 8 类检查、21 个 REST 接口与邮件/Webhook/Slack 告警</li>
     </ul>
-    <p>完整交互版本需要启用 JavaScript；证书图片位于 assets/certs/ 目录。</p>
+    <h2>研究论文</h2>
+    <ul>
+      <li>周尚申（2026）《测量会在系统里留下债》（Measurement Leaves Debt），工作论文 v2.1：
+      自扰测量的置信覆盖塌缩、付费遗忘最优批次定律、GLS 信息边界定价与漂移相关结构相变；
+      <a href="assets/papers/measurement-leaves-a-debt_v2.1.pdf">PDF 全文</a> /
+      <a href="assets/papers/measurement-leaves-a-debt_v2.1.docx">Word 源稿</a>。</li>
+    </ul>
+    <p>完整交互版本需要启用 JavaScript；证书图片位于 assets/certs/ 目录，论文位于 assets/papers/ 目录。</p>
   </div>
 </noscript>
 
