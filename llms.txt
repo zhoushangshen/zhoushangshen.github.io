@@ -1,6 +1,6 @@
 # 周尚申 · SHEN LAB
 
-> 周尚申（Shangshen Zhou）的个人主页，位于武汉，武汉英中国际课程学生，方向土木/环境工程，
+> 周尚申（Shangshen Zhou）的个人主页，位于武汉，武汉英中国际高中生，
 > 关注后端工程、网站监控、AI 文本检测与学术工具。
 
 - [首页](https://zhoushangshen.github.io/#/): 个人介绍与项目入口
