@@ -8,7 +8,7 @@ Personal author site and digital lab of **Shangshen Zhou (周尚申)**, an inter
 ## Research paper
 
 - **Measurement Leaves Debt** (v2.1, 2026, working paper, 21 pp.) — self-perturbing measurement, false precision, the batch law of optimal forgetting, and the quantitative price of the information class.
-  - [PDF](https://zhoushangshen.github.io/assets/papers/measurement-leaves-a-debt_v2.1.pdf) · [DOCX](https://zhoushangshen.github.io/assets/papers/measurement-leaves-a-debt_v2.1.docx)
+  - [PDF](https://zhoushangshen.github.io/assets/papers/measurement-leaves-a-debt_v2.1.pdf) · [DOCX](https://zhoushangshen.github.io/assets/papers/measurement-leaves-a-debt_v2.1.docx) · [Zenodo archive](https://zenodo.org/records/25777561) — DOI [10.5281/zenodo.25777561](https://zenodo.org/records/25777561)
 
 ## Awards & certificates
 
@@ -40,5 +40,5 @@ The paper is a self-contained theoretical manuscript. Theorems are conclusions u
 
 - 站点：https://zhoushangshen.github.io/
 - 联系：shen874458122@outlook.com（备用 874458122@qq.com）
-- 论文《测量会在系统里留下债》v2.1（2026，工作论文，21 页），PDF / DOCX 见上。
+- 论文《测量会在系统里留下债》v2.1（2026，工作论文，21 页），PDF / DOCX 见上；Zenodo 存档 DOI 10.5281/zenodo.25777561（https://zenodo.org/records/25777561）。
 - 奖项：2025 Math Kangaroo 中国区团队全国超级金奖（Level F，前 5%）；UKMT SMC 银奖；AMC 12 参赛证书；另有 16 张课程 / 会员证书。

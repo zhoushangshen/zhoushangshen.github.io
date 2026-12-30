@@ -11,6 +11,7 @@
 - [关于作者 / 证书墙](https://zhoushangshen.github.io/#/about): 袋鼠数学团队全国超级金奖（National Top Gold，团队）、UKMT SMC 银奖、AMC12 及 13 项课程/会员/参与证书
 - [研究论文 PDF](https://zhoushangshen.github.io/assets/papers/measurement-leaves-a-debt_v2.1.pdf): 《测量会在系统里留下债》v2.1，自扰测量覆盖塌缩、付费遗忘批次定律与信息边界定价（工作论文，21 页）
 - [研究论文 Word](https://zhoushangshen.github.io/assets/papers/measurement-leaves-a-debt_v2.1.docx): 可编辑源稿
+- [研究论文 Zenodo 存档](https://zenodo.org/records/25777561): 公开存档与 DOI 10.5281/zenodo.25777561，供 Google Scholar 与学术/AI 检索引用
 
 ## 关键事实
 
@@ -22,4 +23,4 @@
 - 2025 UKMT Senior Mathematical Challenge Silver Certificate
 - 2025 AMC 12 参赛证书
 - SmokeGuard Pro 技术栈：Python、FastAPI、SQLAlchemy、Celery、Redis、Playwright、Docker Compose
-- 研究论文：《测量会在系统里留下债》（Measurement Leaves Debt, 工作论文 v2.1, 2026），PDF: https://zhoushangshen.github.io/assets/papers/measurement-leaves-a-debt_v2.1.pdf
+- 研究论文：《测量会在系统里留下债》（Measurement Leaves Debt, 工作论文 v2.1, 2026），PDF: https://zhoushangshen.github.io/assets/papers/measurement-leaves-a-debt_v2.1.pdf；Zenodo 存档: https://zenodo.org/records/25777561，DOI 10.5281/zenodo.25777561
