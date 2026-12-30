@@ -8,7 +8,7 @@
 - [学术语域教练](https://zhoushangshen.github.io/#/humanize): 三档本地规则润色，数字事实护栏与改动日志
 - [学术工具箱](https://zhoushangshen.github.io/#/tools): 杨氏模量计算器、文本统计、Harvard 参考文献生成、论文自评表
 - [SmokeGuard Pro](https://zhoushangshen.github.io/#/smoke): FastAPI + Celery + Redis + Playwright 网站冒烟测试平台，25 个源码文件、21 个接口
-- [关于作者 / 证书墙](https://zhoushangshen.github.io/#/about): 袋鼠数学金奖、UKMT SMC 银奖、AMC12 及 13 项课程/会员/参与证书
+- [关于作者 / 证书墙](https://zhoushangshen.github.io/#/about): 袋鼠数学团队全国超级金奖（National Top Gold，团队）、UKMT SMC 银奖、AMC12 及 13 项课程/会员/参与证书
 - [研究论文 PDF](https://zhoushangshen.github.io/assets/papers/measurement-leaves-a-debt_v2.1.pdf): 《测量会在系统里留下债》v2.1，自扰测量覆盖塌缩、付费遗忘批次定律与信息边界定价（工作论文，21 页）
 - [研究论文 Word](https://zhoushangshen.github.io/assets/papers/measurement-leaves-a-debt_v2.1.docx): 可编辑源稿
 
