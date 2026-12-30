@@ -170,6 +170,13 @@ button{font-family:inherit}
   mask-image:linear-gradient(90deg,transparent 0%,#000 30%,#000 100%),radial-gradient(ellipse at 50% 42%,#000 60%,transparent 96%);
   -webkit-mask-composite:source-in; mask-composite:intersect}
 .page-portrait img{width:100%; height:auto; display:block}
+.page-portrait.portrait-wide{width:280px; max-width:32%}
+.result-deco{position:absolute; right:16px; bottom:0; width:168px; z-index:0; pointer-events:none; opacity:.55;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%,#000 100%),radial-gradient(ellipse at 50% 40%,#000 58%,transparent 96%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 30%,#000 100%),radial-gradient(ellipse at 50% 40%,#000 58%,transparent 96%);
+  -webkit-mask-composite:source-in; mask-composite:intersect}
+.result-deco img{width:100%; height:auto; display:block}
+#detect-result{position:relative; overflow:hidden}
 .page-title,.page-desc{position:relative; z-index:1}
 .page-title{font-family:var(--serif); font-weight:900; font-size:clamp(32px,4.4vw,50px); line-height:1.2; margin:12px 0 12px}
 .page-desc{color:var(--muted); max-width:720px; margin:0; line-height:1.9}
@@ -183,7 +190,7 @@ button{font-family:inherit}
 .hero{position:relative; overflow:hidden; padding:74px 0 34px}
 .hero-main{position:relative; z-index:1}
 .hero-side{position:relative; z-index:1; min-height:430px}
-.hero-bg{position:absolute; right:-6px; top:50%; transform:translateY(-50%); width:52%; max-width:470px; z-index:0; pointer-events:none}
+.hero-bg{position:absolute; right:-6px; top:50%; transform:translateY(-50%); width:62%; max-width:560px; z-index:0; pointer-events:none}
 .hero-bg img{width:100%; height:auto; display:block; opacity:.95;
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 100%),radial-gradient(ellipse at 50% 42%,#000 62%,transparent 96%);
   mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 100%),radial-gradient(ellipse at 50% 42%,#000 62%,transparent 96%);
@@ -619,7 +626,7 @@ body.lb-lock{overflow:hidden}
      ============================================================ -->
 <section class="view active" id="view-home">
   <div class="hero">
-    <div class="hero-bg" aria-hidden="true"><img src="assets/hero-girl.webp?v=261230" alt=""></div>
+    <div class="hero-bg" aria-hidden="true"><img src="assets/hero-girl.webp?v=261230b" alt=""></div>
     <div class="hero-grid">
       <div class="hero-main">
         <span class="eyebrow">SHEN LAB · 个人工具站与作品集</span>
@@ -723,7 +730,7 @@ body.lb-lock{overflow:hidden}
     <span class="eyebrow">01 / AI TEXT DETECTOR</span>
     <h1 class="page-title">这段话，有多像 AI 写的？</h1>
     <p class="page-desc">规则版检测器：把文本拆到句子级，从 <b>A 词汇、B 句法、C 篇章、D 语用、E 物理痕迹、F 计量侧写</b> 六个家族找线索，再用「整体印象 + 逐句证据」双通道复核。全部在本地计算，不联网。</p>
-    <div class="page-portrait" aria-hidden="true"><img src="assets/portrait-detect.webp?v=261230" alt=""></div>
+    <div class="page-portrait" aria-hidden="true"><img src="assets/portrait-detect.webp?v=261230b" alt=""></div>
   </div>
   <div class="workspace">
     <div class="card input-card">
@@ -747,6 +754,7 @@ body.lb-lock{overflow:hidden}
         <span class="big">⌁</span>
         <p>粘贴一段文字，或者点左上角的样本试试。<br>结果会在这里按「总览 → 六类证据 → 十二项侧写 → 逐句定位 → 边界」展开。</p>
       </div>
+      <div class="result-deco" aria-hidden="true"><img src="assets/portrait-humanize.webp?v=261230b" alt=""></div>
     </div>
   </div>
 </section>
@@ -759,7 +767,7 @@ body.lb-lock{overflow:hidden}
     <span class="eyebrow">02 / ACADEMIC REGISTER COACH</span>
     <h1 class="page-title">学术语域自检与润色</h1>
     <p class="page-desc">三档本地规则润色，用于修改你自己写的草稿：标记模板化表达、松开机械过渡、拆开超长句。它不做「AI 率」判断，也不保证任何检测结果；只改表层措辞，不代你写内容。<b>数字、专有名词与计量单位受护栏保护</b>。</p>
-    <div class="page-portrait" aria-hidden="true"><img src="assets/portrait-humanize.webp?v=261230" alt=""></div>
+    <div class="page-portrait portrait-wide" aria-hidden="true"><img src="assets/portrait-humanize.webp?v=261230b" alt=""></div>
   </div>
 
   <div class="tool-bar">
@@ -808,7 +816,7 @@ body.lb-lock{overflow:hidden}
     <span class="eyebrow">03 / TOOLBOX</span>
     <h1 class="page-title">做作业时真的会打开的四个小工具</h1>
     <p class="page-desc">都来自我自己的作业现场：杨氏模量实验要算不确定度，EAP 论文要排 Harvard 引用，交稿前要按 rubric 给自己打一遍分。</p>
-    <div class="page-portrait" aria-hidden="true"><img src="assets/portrait-tools.webp?v=261230" alt=""></div>
+    <div class="page-portrait" aria-hidden="true"><img src="assets/portrait-tools.webp?v=261230b" alt=""></div>
   </div>
   <div class="tabs" id="tool-tabs">
     <button class="tab on" type="button" data-tool="unc">不确定度计算器</button>
@@ -927,7 +935,7 @@ body.lb-lock{overflow:hidden}
       <span class="pill teal">Celery + Redis</span><span class="pill">Celery Beat</span><span class="pill">Playwright</span>
       <span class="pill">Docker Compose</span><span class="pill">pytest</span><span class="pill">CLI</span>
     </div>
-    <div class="page-portrait" aria-hidden="true"><img src="assets/portrait-smoke.webp?v=261230" alt=""></div>
+    <div class="page-portrait" aria-hidden="true"><img src="assets/portrait-smoke.webp?v=261230b" alt=""></div>
   </div>
 
   <div class="stat-band">
