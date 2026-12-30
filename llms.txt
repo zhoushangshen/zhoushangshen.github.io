@@ -16,7 +16,7 @@
 
 - 站点域名：周尚申.top（punycode xn--zsry2pzww.top）
 - 姓名：周尚申（Shangshen Zhou / SHANGSHEN ZHOU）
-- 联系邮箱：shen874458122@outlook.com（备用 874458122@qq.com）；GitHub Issues: github.com/zhoushangshen/zhoushangshen.github.io/issues
+- 联系邮箱：shen874458122@outlook.com（备用 874458122@qq.com）；GitHub 仓库: github.com/zhoushangshen/zhoushangshen.github.io；Issues: github.com/zhoushangshen/zhoushangshen.github.io/issues
 - 学校：Wuhan Britain-China School（武汉英中）
 - 2025 Math Kangaroo China National Top Gold（Level F，团队）
 - 2025 UKMT Senior Mathematical Challenge Silver Certificate
