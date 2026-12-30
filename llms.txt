@@ -3,14 +3,14 @@
 > 周尚申（Shangshen Zhou）的个人主页，位于武汉，武汉英中国际课程学生，方向土木/环境工程，
 > 关注后端工程、网站监控、AI 文本检测与学术工具。
 
-- [首页](https://xn--zsry2pzww.top/#/): 个人介绍与项目入口
-- [AI 文本检测](https://xn--zsry2pzww.top/#/detect): 本地规则驱动的中英文 AI 文本特征检测，给出逐句证据与文体指标，不输出确定的“AI 率”
-- [人味改写](https://xn--zsry2pzww.top/#/humanize): 三档规则改写，数字事实护栏与改动日志
-- [学术工具箱](https://xn--zsry2pzww.top/#/tools): 杨氏模量计算器、文本统计、Harvard 参考文献生成、论文自评表
-- [SmokeGuard Pro](https://xn--zsry2pzww.top/#/smoke): FastAPI + Celery + Redis + Playwright 网站冒烟测试平台，25 个源码文件、21 个接口
-- [关于作者 / 证书墙](https://xn--zsry2pzww.top/#/about): 袋鼠数学金奖、UKMT SMC 银奖、AMC12 及 13 项课程/会员/参与证书
-- [研究论文 PDF](https://xn--zsry2pzww.top/assets/papers/measurement-leaves-a-debt_v2.1.pdf): 《测量会在系统里留下债》v2.1，自扰测量覆盖塌缩、付费遗忘批次定律与信息边界定价（工作论文，21 页）
-- [研究论文 Word](https://xn--zsry2pzww.top/assets/papers/measurement-leaves-a-debt_v2.1.docx): 可编辑源稿
+- [首页](https://zhoushangshen.github.io/#/): 个人介绍与项目入口
+- [AI 文本检测](https://zhoushangshen.github.io/#/detect): 本地规则驱动的中英文 AI 文本特征检测，给出逐句证据与文体指标，不输出确定的“AI 率”
+- [学术语域教练](https://zhoushangshen.github.io/#/humanize): 三档本地规则润色，数字事实护栏与改动日志
+- [学术工具箱](https://zhoushangshen.github.io/#/tools): 杨氏模量计算器、文本统计、Harvard 参考文献生成、论文自评表
+- [SmokeGuard Pro](https://zhoushangshen.github.io/#/smoke): FastAPI + Celery + Redis + Playwright 网站冒烟测试平台，25 个源码文件、21 个接口
+- [关于作者 / 证书墙](https://zhoushangshen.github.io/#/about): 袋鼠数学金奖、UKMT SMC 银奖、AMC12 及 13 项课程/会员/参与证书
+- [研究论文 PDF](https://zhoushangshen.github.io/assets/papers/measurement-leaves-a-debt_v2.1.pdf): 《测量会在系统里留下债》v2.1，自扰测量覆盖塌缩、付费遗忘批次定律与信息边界定价（工作论文，21 页）
+- [研究论文 Word](https://zhoushangshen.github.io/assets/papers/measurement-leaves-a-debt_v2.1.docx): 可编辑源稿
 
 ## 关键事实
 
@@ -21,4 +21,4 @@
 - 2025 UKMT Senior Mathematical Challenge Silver Certificate
 - 2025 AMC 12 参赛证书
 - SmokeGuard Pro 技术栈：Python、FastAPI、SQLAlchemy、Celery、Redis、Playwright、Docker Compose
-- 研究论文：《测量会在系统里留下债》（Measurement Leaves Debt, 工作论文 v2.1, 2026），PDF: https://xn--zsry2pzww.top/assets/papers/measurement-leaves-a-debt_v2.1.pdf
+- 研究论文：《测量会在系统里留下债》（Measurement Leaves Debt, 工作论文 v2.1, 2026），PDF: https://zhoushangshen.github.io/assets/papers/measurement-leaves-a-debt_v2.1.pdf
