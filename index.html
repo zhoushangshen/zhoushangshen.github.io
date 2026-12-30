@@ -480,6 +480,7 @@ input[type=range]{width:100%; accent-color:var(--acc); height:4px}
 .id-row{position:relative; display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px dashed rgba(255,255,255,.07)}
 .id-row span{flex-shrink:0; font-family:var(--mono); font-size:10.5px; color:var(--dim); letter-spacing:.06em}
 .id-row b{font-size:13.5px; font-weight:500; text-align:right; line-height:1.6}
+.id-row a{color:var(--acc2); text-decoration:underline; text-underline-offset:3px}
 .id-foot{position:relative; display:flex; gap:10px; padding-top:13px; font-size:12.5px; color:var(--muted); line-height:1.8}
 .id-foot span:first-child{flex-shrink:0; font-family:var(--mono); font-size:10.5px; color:var(--acc2)}
 .awards{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
@@ -1025,6 +1026,7 @@ body.lb-lock{overflow:hidden}
       <div class="id-row"><span>阶段 / STAGE</span><b>国际高中生</b></div>
       <div class="id-row"><span>坐标 / BASE</span><b>武汉，湖北，中国</b></div>
       <div class="id-row"><span>语言 / LANGS</span><b>中文 · English</b></div>
+      <div class="id-row"><span>联系 / CONTACT</span><b><a href="https://github.com/zhoushangshen/zhoushangshen.github.io/issues" target="_blank" rel="noopener">GitHub Issues</a> · 邮箱待补充</b></div>
       <div class="id-foot"><span>专注</span><span>物理实验 · 数学竞赛 · 环境与气候 · 全球健康 · 软件工程</span></div>
     </aside>
   </div>
@@ -2324,12 +2326,11 @@ const FILES = [{"n": 1, "path": "requirements.txt", "lang": "txt", "code": "fast
       return '<div class="cmp"><span>' + label + '</span><b>' + f(bv) + ' <small>→</small> <span>' + f(av) + '</span></b></div>';
     };
     let html = '';
-    // 只对比纯描述性文体指标，不展示风险分 / 档位的「降分」结果
+    // 只对比纯描述性文体指标，不展示风险分 / 档位的「降分」结果；命中句占比属检测器内部口径，不计入核心对比
     html += '<div class="cmp-row">'
       + cmp('平均句长 · SENT LEN', b.metrics.lenMean, a.metrics.lenMean, v => v + ' 词')
       + cmp('句长 CV · LEN CV', b.metrics.lenCV, a.metrics.lenCV)
       + cmp('连接词 / 百词 · TRANS', b.metrics.transPer100, a.metrics.transPer100)
-      + cmp('命中句占比 · HIT RATIO', b.hitRatio, a.hitRatio, pct)
       + '<div class="cmp"><span>改写动作 · EDITS</span><b>' + totalActions + '<small> 处</small></b></div>'
       + '</div>';
 
@@ -2354,12 +2355,12 @@ const FILES = [{"n": 1, "path": "requirements.txt", "lang": "txt", "code": "fast
     }
     html += '<div style="height:14px"></div><div class="field-label"><span>人工润色建议 · NEXT STEPS</span></div><ul class="advice-list">';
     const tips = [];
-    if (a.hitRatio >= 0.5) tips.push('命中句占比还有 ' + pct(a.hitRatio) + '：词已经换掉了，但「抽象结构」没变。真正有效的下一步是补一个只有你知道的细节——具体数字、时间、地点，或者当时的一个感受。');
+    if (a.hitRatio >= 0.5) tips.push('内部诊断口径下命中句占比还有 ' + pct(a.hitRatio) + '：词已经换掉了，但「抽象结构」没变。真正有效的下一步是补一个只有你知道的细节——具体数字、时间、地点，或者当时的一个感受。');
     if (a.metrics.shortRatio === 0 && a.totalSentences >= 4) tips.push('全篇没有 8 词以内的短句。挑最长的一句，在逗号处拆开，逗号改成句号。');
     if (!h.changes.length) tips.push('规则润色没有可做的事：试着提升 / 降低强度，或者直接补细节后重新检测。');
     tips.push('规则润色不保证每句都自然：拆句后请通读一遍，确认指代清楚、没有断句病句。');
     html += tips.map(t => '<li>' + esc(t) + '</li>').join('');
-    html += '</ul></div>';
+    html += '</ul><div style="margin-top:8px;color:var(--dim);font-size:12px">注：命中句占比是检测器的内部命中口径，只作附属诊断参考，不是文体指标；上方核心对比只看句长、句长波动与连接词密度。</div></div>';
     zone.innerHTML = html;
   }
 
@@ -2452,25 +2453,31 @@ const FILES = [{"n": 1, "path": "requirements.txt", "lang": "txt", "code": "fast
   function renderRef() {
     const type = $('#r-type').value;
     const v = id => $(id).value.trim();
-    const a = esc(v('#r-author')), y = esc(v('#r-year')), t = esc(v('#r-title'));
-    const c = esc(v('#r-container')), vol = esc(v('#r-vol')), iss = esc(v('#r-issue'));
-    const pg = esc(v('#r-pages')), pub = esc(v('#r-publisher')), place = esc(v('#r-place'));
-    const url = esc(v('#r-url')), acc = esc(v('#r-access'));
-    const req = s => s ? s : '（待填写）';
+    const a = v('#r-author'), y = v('#r-year'), t = v('#r-title');
+    const c = v('#r-container'), vol = v('#r-vol'), iss = v('#r-issue');
+    const pg = v('#r-pages'), pub = v('#r-publisher'), place = v('#r-place');
+    const url = v('#r-url'), acc = v('#r-access');
+
+    // 必填拦截：作者、年份、标题缺失时不拼占位符，只给出提示
+    if (!a || !y || !t) {
+      $('#r-out').innerHTML = '<span style="color:var(--dim)">请至少填写作者、年份和标题，再生成引用；其余栏目可留空。</span>';
+      return;
+    }
     let s = '';
     if (type === 'book') {
-      s = req(a) + ' (' + req(y) + '). ' + '<i>' + req(t) + '</i>. '
-        + (place ? place + ': ' : '') + (pub ? pub + '.' : '');
+      s = esc(a) + ' (' + esc(y) + '). <i>' + esc(t) + '</i>.'
+        + (place ? ' ' + esc(place) : '') + (pub ? ': ' + esc(pub) + '.' : '');
     } else if (type === 'journal') {
-      let rest = '<i>' + req(c) + '</i>';
-      if (vol) rest += ', ' + vol;
-      if (iss) rest += '(' + iss + ')';
-      if (pg) rest += ', pp. ' + pg;
-      s = req(a) + ' (' + req(y) + ') ‘' + req(t) + '’,' + rest + '.';
+      let rest = c ? '<i>' + esc(c) + '</i>' : '';
+      if (vol) rest += (rest ? ', ' : '') + esc(vol);
+      if (iss) rest += '(' + esc(iss) + ')';
+      if (pg) rest += ', pp. ' + esc(pg);
+      s = esc(a) + ' (' + esc(y) + ') ‘' + esc(t) + '’,' + (rest ? ' ' + rest : '') + '.';
     } else {
-      s = req(a) + ' (' + req(y) + ') ‘' + req(t) + '’. <i>' + req(c) + '</i>. '
-        + (url ? 'Available at: ' + url + ' ' : '')
-        + (acc ? '(Accessed: ' + acc + ').' : '.');
+      s = esc(a) + ' (' + esc(y) + ') ‘' + esc(t) + '’. '
+        + (c ? '<i>' + esc(c) + '</i>. ' : '')
+        + (url ? 'Available at: ' + esc(url) + ' ' : '')
+        + (acc ? '(Accessed: ' + esc(acc) + ').' : '.');
     }
     $('#r-out').innerHTML = s;
   }
