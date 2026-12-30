@@ -164,7 +164,13 @@ button{font-family:inherit}
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 @keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(15,156,130,.5)}50%{box-shadow:0 0 0 6px rgba(15,156,130,0)}}
 
-.page-head{margin-bottom:26px}
+.page-head{position:relative; margin-bottom:26px}
+.page-portrait{position:absolute; right:0; top:50%; transform:translateY(-50%); width:220px; max-width:25%; z-index:0; pointer-events:none; opacity:.85;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%,#000 100%),radial-gradient(ellipse at 50% 42%,#000 60%,transparent 96%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 30%,#000 100%),radial-gradient(ellipse at 50% 42%,#000 60%,transparent 96%);
+  -webkit-mask-composite:source-in; mask-composite:intersect}
+.page-portrait img{width:100%; height:auto; display:block}
+.page-title,.page-desc{position:relative; z-index:1}
 .page-title{font-family:var(--serif); font-weight:900; font-size:clamp(32px,4.4vw,50px); line-height:1.2; margin:12px 0 12px}
 .page-desc{color:var(--muted); max-width:720px; margin:0; line-height:1.9}
 .pill{display:inline-flex; align-items:center; gap:6px; padding:4px 11px; border-radius:999px; border:1px solid var(--line2); font-family:var(--mono); font-size:11px; color:var(--muted); background:rgba(15,23,42,.04); white-space:nowrap}
@@ -465,6 +471,7 @@ input[type=range]{width:100%; accent-color:var(--acc); height:4px}
   .ft-group{width:100%; padding:8px 8px 2px}
   .ft-item{width:auto}
   .manifesto{grid-template-columns:1fr}
+  .page-portrait{width:150px; opacity:.5}
   .strip,.stat-band{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:640px){
@@ -474,6 +481,7 @@ input[type=range]{width:100%; accent-color:var(--acc); height:4px}
   .hero{padding:44px 0 20px}
   .hero-bg{top:18%; width:74%; right:-22px; opacity:.55}
   .hero-main .term{max-width:72%}
+  .page-portrait{display:none}
   .display{font-size:33px}
   .sec{padding:40px 0 4px}
   .view{padding:30px 0 64px}
@@ -715,6 +723,7 @@ body.lb-lock{overflow:hidden}
     <span class="eyebrow">01 / AI TEXT DETECTOR</span>
     <h1 class="page-title">这段话，有多像 AI 写的？</h1>
     <p class="page-desc">规则版检测器：把文本拆到句子级，从 <b>A 词汇、B 句法、C 篇章、D 语用、E 物理痕迹、F 计量侧写</b> 六个家族找线索，再用「整体印象 + 逐句证据」双通道复核。全部在本地计算，不联网。</p>
+    <div class="page-portrait" aria-hidden="true"><img src="assets/portrait-detect.webp" alt=""></div>
   </div>
   <div class="workspace">
     <div class="card input-card">
@@ -750,6 +759,7 @@ body.lb-lock{overflow:hidden}
     <span class="eyebrow">02 / ACADEMIC REGISTER COACH</span>
     <h1 class="page-title">学术语域自检与润色</h1>
     <p class="page-desc">三档本地规则润色，用于修改你自己写的草稿：标记模板化表达、松开机械过渡、拆开超长句。它不做「AI 率」判断，也不保证任何检测结果；只改表层措辞，不代你写内容。<b>数字、专有名词与计量单位受护栏保护</b>。</p>
+    <div class="page-portrait" aria-hidden="true"><img src="assets/portrait-humanize.webp" alt=""></div>
   </div>
 
   <div class="tool-bar">
@@ -798,6 +808,7 @@ body.lb-lock{overflow:hidden}
     <span class="eyebrow">03 / TOOLBOX</span>
     <h1 class="page-title">做作业时真的会打开的四个小工具</h1>
     <p class="page-desc">都来自我自己的作业现场：杨氏模量实验要算不确定度，EAP 论文要排 Harvard 引用，交稿前要按 rubric 给自己打一遍分。</p>
+    <div class="page-portrait" aria-hidden="true"><img src="assets/portrait-tools.webp" alt=""></div>
   </div>
   <div class="tabs" id="tool-tabs">
     <button class="tab on" type="button" data-tool="unc">不确定度计算器</button>
@@ -916,6 +927,7 @@ body.lb-lock{overflow:hidden}
       <span class="pill teal">Celery + Redis</span><span class="pill">Celery Beat</span><span class="pill">Playwright</span>
       <span class="pill">Docker Compose</span><span class="pill">pytest</span><span class="pill">CLI</span>
     </div>
+    <div class="page-portrait" aria-hidden="true"><img src="assets/portrait-smoke.webp" alt=""></div>
   </div>
 
   <div class="stat-band">
