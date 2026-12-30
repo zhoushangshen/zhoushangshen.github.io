@@ -175,14 +175,15 @@ button{font-family:inherit}
 
 /* ========== 首页 Hero ========== */
 .hero{position:relative; overflow:hidden; padding:74px 0 34px}
-.hero-side{display:flex; flex-direction:column; align-items:center; gap:18px; position:relative; z-index:1}
-.hero-bg{position:absolute; right:-18px; top:46%; transform:translateY(-50%); width:48%; max-width:450px; z-index:0; pointer-events:none}
-.hero-bg img{width:100%; height:auto; display:block; opacity:.9;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 32%,#000 100%),radial-gradient(ellipse at 50% 42%,#000 58%,transparent 96%);
-  mask-image:linear-gradient(90deg,transparent 0%,#000 32%,#000 100%),radial-gradient(ellipse at 50% 42%,#000 58%,transparent 96%);
+.hero-main{position:relative; z-index:1}
+.hero-side{position:relative; z-index:1; min-height:430px}
+.hero-bg{position:absolute; right:-6px; top:50%; transform:translateY(-50%); width:52%; max-width:470px; z-index:0; pointer-events:none}
+.hero-bg img{width:100%; height:auto; display:block; opacity:.95;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 100%),radial-gradient(ellipse at 50% 42%,#000 62%,transparent 96%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 100%),radial-gradient(ellipse at 50% 42%,#000 62%,transparent 96%);
   -webkit-mask-composite:source-in; mask-composite:intersect}
-.hero-grid{display:grid; grid-template-columns:1.06fr .94fr; gap:46px; align-items:center; position:relative; z-index:1}
-.hero-side .term{width:100%; max-width:390px}
+.hero-grid{display:grid; grid-template-columns:1.02fr .98fr; gap:46px; align-items:center; position:relative; z-index:1}
+.hero-main .term{width:100%; max-width:430px; margin-top:26px}
 .hero-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:26px}
 .term{background:linear-gradient(180deg,#10161f,#0a0e14); border:1px solid var(--line2); border-radius:20px; overflow:hidden; box-shadow:0 30px 70px rgba(15,23,42,.3), 0 0 0 1px rgba(0,113,227,.12); transform:rotate(.6deg)}
 .term-head{display:flex; align-items:center; gap:8px; padding:12px 16px; border-bottom:1px solid var(--line); background:rgba(255,255,255,.025)}
@@ -450,7 +451,8 @@ input[type=range]{width:100%; accent-color:var(--acc); height:4px}
 /* ========== 响应式 ========== */
 @media (max-width:1000px){
   .hero-grid{grid-template-columns:1fr; gap:34px}
-  .hero-bg{width:74%; right:-26px; opacity:.7}
+  .hero-bg{top:22%; width:66%; right:-16px; opacity:.78}
+  .hero-main .term{max-width:64%}
   .workspace{grid-template-columns:1fr}
   .io-grid{grid-template-columns:1fr}
   .tool-grid{grid-template-columns:1fr}
@@ -470,7 +472,8 @@ input[type=range]{width:100%; accent-color:var(--acc); height:4px}
   .topbar-in{height:auto; flex-direction:column; align-items:flex-start; gap:4px; padding:10px 0 6px}
   .nav{width:100%; padding-bottom:4px}
   .hero{padding:44px 0 20px}
-  .hero-bg{width:88%; right:-34px; opacity:.5}
+  .hero-bg{top:18%; width:74%; right:-22px; opacity:.55}
+  .hero-main .term{max-width:72%}
   .display{font-size:33px}
   .sec{padding:40px 0 4px}
   .view{padding:30px 0 64px}
@@ -610,7 +613,7 @@ body.lb-lock{overflow:hidden}
   <div class="hero">
     <div class="hero-bg" aria-hidden="true"><img src="assets/hero-girl.webp" alt=""></div>
     <div class="hero-grid">
-      <div>
+      <div class="hero-main">
         <span class="eyebrow">SHEN LAB · 个人工具站与作品集</span>
         <h1 class="display">把文字、代码和实验<br>装进一个<span class="grad">数字实验室</span></h1>
         <p class="lead">我是<b>周尚申</b>，武汉英中（Wuhan Britain-China School）的国际高中生。这个站是我手写的：左边能对一段文字做文体特征自检，也能对自己写的草稿做学术语域润色；下面有做物理实验用的<b>不确定度计算器</b>、Harvard 引用工具，还有我写的一套冒烟测试平台 <b>SmokeGuard Pro</b> 的全部 25 个源码文件。</p>
@@ -623,8 +626,6 @@ body.lb-lock{overflow:hidden}
           <span class="pill">不上传文本 · 不调用接口</span>
           <span class="pill acc">原生 HTML / CSS / JS 手写</span>
         </div>
-      </div>
-      <div class="hero-side">
         <div class="term" aria-hidden="true">
         <div class="term-head"><span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span><span class="term-title">shen@lab — zsh</span></div>
         <div class="term-body">
@@ -642,6 +643,7 @@ body.lb-lock{overflow:hidden}
         <div class="term-foot"><span class="live-dot"></span><span>STATUS · 全部工具离线可用</span></div>
         </div>
       </div>
+      <div class="hero-side" aria-hidden="true"></div>
     </div>
     <div class="strip">
       <div class="strip-item"><b>6</b><span>证据家族 · A–F</span></div>
